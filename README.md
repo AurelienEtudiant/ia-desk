@@ -1,4 +1,4 @@
-# Pixel Bureau
+# ia-desk — Pixel Bureau
 
 Double-clique sur **Lancer-Pixel-Bureau.cmd**. La fenêtre de lancement garde le bureau ouvert. L’adresse locale est [127.0.0.1:4763](http://127.0.0.1:4763).
 
