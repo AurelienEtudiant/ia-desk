@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141321">
+  <title>Pixel Bureau — Atelier d’agents</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <div class="mark" aria-hidden="true"><i></i><i></i></div>
+      <div><strong>PIXEL BUREAU</strong><small>ATELIER D’AGENTS</small></div>
+    </div>
+    <div class="tools">
+      <span id="connection" class="connection"><i></i>Bureau local</span>
+      <button id="specialists" class="quiet">♙ Experts</button>
+      <button id="demo" class="quiet">▷ Démo</button>
+      <button id="history" class="quiet">▤ Missions</button>
+    </div>
+  </header>
+  <main>
+    <div class="heading">
+      <div><p class="eyebrow">BUREAU 01 / PLATEAU PRINCIPAL</p><h1>L’atelier de Max<span>.</span></h1></div>
+      <div class="counter"><strong id="count">00</strong><span>SPÉCIALISTES<br>EN ACTIVITÉ</span></div>
+    </div>
+    <div class="layout">
+      <section class="left">
+        <div class="room card">
+          <div class="roomhead"><span>▦ &nbsp; LE PLATEAU</span><span id="phase" class="phase">● &nbsp; EN ATTENTE</span></div>
+          <div class="scene">
+            <canvas id="office" width="544" height="312" aria-label="Bureau pixel art de Max et des six spécialistes"></canvas>
+            <div id="hotspots" class="hotspots"></div>
+          </div>
+          <div id="team" class="team" aria-label="Équipe"></div>
+        </div>
+        <form id="brief-form" class="card composer">
+          <label for="brief"><span class="square"></span> Ta mission pour Max</label>
+          <textarea id="brief" required maxlength="16000" rows="2" placeholder="Décris ce que tu veux obtenir, tes contraintes et le livrable attendu…"></textarea>
+          <div class="specialist-row"><button type="button" id="choose-specialists" class="quiet">Choisir les spécialistes</button><small id="specialist-note">Recrutement automatique · contexte ciblé</small></div>
+          <details class="workflow-fields">
+            <summary>Ticket Jira et dépôt Git — facultatifs</summary>
+            <div class="workflow-grid">
+              <label>Ticket Jira<input id="ticket" placeholder="APP-42 ou lien du ticket" maxlength="500"></label>
+              <label>Dépôt Git local<input id="repository" placeholder="C:\Projets\mon-application" maxlength="500"></label>
+              <label>Nom de branche<input id="branch" placeholder="Automatique si un dépôt est indiqué" maxlength="120"></label>
+            </div>
+            <label class="atlassian-choice"><input type="checkbox" id="atlassian-enabled"> Utiliser Atlassian pour cette mission</label>
+            <div class="specialist-row"><button type="button" id="connect-atlassian" class="quiet">Connecter Atlassian</button><small id="atlassian-state">Connexion au besoin</small><a id="atlassian-login" target="_blank" rel="noopener noreferrer" hidden>Ouvrir la connexion Atlassian ↗</a></div>
+            <small>Un dépôt indiqué crée une branche dans un dossier isolé, depuis son dernier commit enregistré.</small>
+          </details>
+          <div class="sendrow"><small id="form-note">Dossier de travail dédié à chaque mission.</small>
+          <button type="submit" id="send" class="primary">Lancer la mission <span>↗</span></button>
+          <button type="button" id="stop" class="danger" hidden>■ Arrêter</button></div>
+          <p id="error" class="error" role="alert" hidden></p>
+        </form>
+      </section>
+      <aside class="card monitor">
+        <div class="monitor-top"><div class="eyebrow">CONSOLE D’ÉQUIPE</div><h2>Suivi de mission</h2>
+        <div id="mission-name" class="mission-name">Aucune mission en cours</div></div>
+        <section id="questions" class="questions" aria-label="Réponses attendues" hidden></section>
+        <div class="tabs" role="tablist" aria-label="Suivi">
+          <button role="tab" aria-selected="true" id="tab-journal" aria-controls="journal" data-panel="journal">Journal</button>
+          <button role="tab" aria-selected="false" id="tab-result" aria-controls="result" data-panel="result">Livraison <b id="file-count"></b></button>
+        </div>
+        <div id="journal" role="tabpanel" aria-labelledby="tab-journal" class="panel"></div>
+        <div id="result" role="tabpanel" aria-labelledby="tab-result" class="panel" hidden></div>
+        <div class="usagebar"><span id="context-note">Guides et documentation à la demande</span><button type="button" id="usage" class="quiet">Tokens</button></div>
+        <div class="monitor-bottom"><span>●</span> <span id="monitor-status">Prêt à recevoir un brief</span><span id="elapsed"></span></div>
+      </aside>
+    </div>
+  </main>
+  <dialog id="detail" aria-labelledby="detail-title"><div class="dialog-head"><div><p class="eyebrow" id="detail-kicker"></p><h2 id="detail-title"></h2></div><form method="dialog"><button aria-label="Fermer" class="quiet">✕</button></form></div><div id="detail-body"></div></dialog>
+</body>
+</html>

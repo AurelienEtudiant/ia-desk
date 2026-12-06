@@ -1,0 +1,5 @@
+donnees/
+.schema/
+.probe.mjs
+.diag.mjs
+.verify-*
